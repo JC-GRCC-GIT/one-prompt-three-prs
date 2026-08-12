@@ -14,6 +14,18 @@ test('uncounted items are assumed at par', () => {
   assert.equal(needsRestock({ sku: 'GUA-1' }), false);
 });
 
+test('flags sold-out (zero on hand) items', () => {
+  assert.equal(needsRestock({ sku: 'GUA-1', onHand: 0, parLevel: 24 }), true);
+});
+
+test('sold-out items appear on the restock report as most urgent', () => {
+  const report = restockReport([
+    { sku: 'A', name: 'Altura', onHand: 5, parLevel: 24 },
+    { sku: 'GUA-1', name: 'Guatemala Antigua', onHand: 0, parLevel: 24 },
+  ]);
+  assert.deepEqual(report.map((r) => r.sku), ['GUA-1', 'A']);
+});
+
 test('report is sorted scarcest first', () => {
   const report = restockReport([
     { sku: 'A', name: 'Altura', onHand: 5, parLevel: 24 },
