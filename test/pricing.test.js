@@ -23,3 +23,14 @@ test('rejects non-positive and fractional bag counts', () => {
   assert.throws(() => priceOrder(0), RangeError);
   assert.throws(() => priceOrder(2.5), RangeError);
 });
+
+test('exactly 10 bags gets the 10% tier (issue 01)', () => {
+  const order = priceOrder(10);
+  assert.equal(order.discountPercent, 10);
+  assert.equal(order.totalCents, 10 * 1850 - Math.round(10 * 1850 * 0.10));
+});
+
+test('exactly 25 bags gets the 20% tier (issue 01)', () => {
+  const order = priceOrder(25);
+  assert.equal(order.discountPercent, 20);
+});
