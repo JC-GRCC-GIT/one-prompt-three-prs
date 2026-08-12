@@ -1,7 +1,8 @@
 // Delivery estimates. Meridian ships from the roastery Monday through Friday.
 
 function isShippingDay(date) {
-  return date.getDay() !== 0;
+  const day = date.getDay();
+  return day !== 0 && day !== 6;
 }
 
 function addBusinessDays(start, businessDays) {
